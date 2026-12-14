@@ -132,6 +132,15 @@ describe("SettingsPage", () => {
       FakeIntersectionObserver as unknown as typeof IntersectionObserver;
   });
 
+  it("opens the Permissions tab when clicked", async () => {
+    const user = userEvent.setup();
+    renderSettings();
+    const tab = screen.getByRole("tab", { name: "Permissions" });
+    await user.click(tab);
+    expect(tab).toHaveAttribute("aria-selected", "true");
+    expect(useSettingsPageStore.getState().section).toBe("permissions");
+  });
+
   it("puts one search field in the header", () => {
     renderSettings();
     expect(

@@ -1,6 +1,6 @@
 # NodeTool
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · العربية
+[English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · العربية
 
 **استوديو مفتوح المصدر لصناعة الأفلام بالذكاء الاصطناعي**
 
@@ -69,6 +69,84 @@ npx -y --package=@nodetool-ai/cli-mcp nodetool-mcp install
 ```
 
 للتفاصيل، راجع [دليل خادم MCP بالإنجليزية](https://docs.nodetool.ai/mcp-server).
+
+## المحررات
+
+تشارك المحررات المشروع نفسه، ويمكن للـ Agent تعديل المستندات التي تعمل عليها.
+
+| المحرر | الاستخدام |
+| --- | --- |
+| Storyboard | تخطيط اللقطات والكاميرا والحركة والمدة مع مراجع للشخصيات والأماكن |
+| Script | كتابة الحوار واختيار صوت لكل شخصية وحفظ توقيت الكلمات |
+| Timeline | ترتيب الفيديو والصوت وقصهما وتوزيعهما على المسارات والتصدير إلى MP4 |
+| Sketch | الرسم بالطبقات والأقنعة وBlend modes وربط الطبقة بنموذج أو Workflow |
+| 3D | وضع المجسمات والإضاءة والكاميرات واستخدام المشهد مرجعًا للتوليد |
+| Game | إنشاء ألعاب 2D و3D وتجربتها وتصديرها إلى مشغّل ويب مستقل |
+| Node editor | توصيل Nodes عبر منافذ محددة الأنواع وفحص المخرجات عند كل خطوة |
+
+![محرر Storyboard](marketing/public/surface-storyboard-poster.webp)
+![محرر Timeline](marketing/public/surface-timeline-poster.webp)
+
+## تشغيل نسخة المصدر
+
+استخدم إصدار Node.js المحدد في [`.nvmrc`](.nvmrc). المثال التالي لا يستدعي نموذجًا ولا يحتاج مفتاح API.
+
+```bash
+git clone https://github.com/raidanstudio/nodetool.git
+cd nodetool
+nvm use
+npm install
+npm run build:packages
+npm run workflow -- ./examples/workflows/hello_input_output_cli.json \
+  --input text='hello from NodeTool'
+```
+
+يربط المثال مدخلًا باسم `text` بمخرج Reroute. راجع [أمثلة CLI](examples/workflows/README.md) و[قوالب Studio](packages/base-nodes/nodetool/examples/).
+
+## التطوير وCLI
+
+يشغّل الأمر التالي الباك إند وواجهة الويب بعد تثبيت الاعتماديات وبناء الحزم.
+
+```bash
+npm run dev
+```
+
+يشغّل `npm start` الباك إند فقط، ويفحص `npm run doctor` البيئة. راجع [بيئة التطوير](docs/dev-environment.md) لتشغيل Electron وبناء مضيف VST3. Python اختياري لعقد Python.
+
+يمكن تثبيت CLI بشكل مستقل. راجع [دليل الحزمة](packages/cli/README.md) لمتطلبات التشغيل وتوصيل المزوّدين.
+
+```bash
+npm install -g @nodetool-ai/cli
+nodetool serve
+```
+
+تقبل الأوامر التي تدعم التنفيذ البعيد `--api-url` أو `NODETOOL_API_URL`. بعد توصيل مزوّد، يمكن تشغيل المحادثة باستخدام `nodetool-chat`.
+
+لبناء حزمة MCP الخاصة بـ Claude Desktop بعد بناء الحزم، شغّل `npm run build:mcpb`. ينتج الأمر `dist/nodetool.mcpb`.
+
+## الاختبارات
+
+بعد تغيير الكود، شغّل الفحوص المحددة في [تعليمات المشروع](AGENTS.md) من جذر المستودع.
+
+```bash
+npm run test:affected
+npm run typecheck
+npm run lint
+npm run dev:nodetool -- harness gate --base origin/main
+```
+
+راجع [اختبارات الويب](web/TESTING.md). يتوفر الفحص التجميعي عبر `npm run check`.
+
+## بنية المشروع
+
+| المسار | المحتوى |
+| --- | --- |
+| [packages/](packages/) | حزم TypeScript للتشغيل والـ Agents والمزوّدين وNodes |
+| [web/](web/) | واجهة React للويب |
+| [electron/](electron/) | تطبيق Studio لسطح المكتب |
+| [mobile/](mobile/) | تطبيق React Native |
+| [docs/](docs/) | الوثائق وأدلة التطوير |
+| [examples/workflows/](examples/workflows/) | أمثلة Workflows لاختبارات CLI |
 
 ## المساهمة
 

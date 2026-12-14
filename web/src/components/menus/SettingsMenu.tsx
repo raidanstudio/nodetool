@@ -492,6 +492,7 @@ function SettingsPage() {
       if (
         next === "general" ||
         next === "providers" ||
+        next === "permissions" ||
         next === "integrations" ||
         next === "privacy" ||
         next === "about"
